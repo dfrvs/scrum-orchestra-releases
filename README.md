@@ -25,7 +25,7 @@
 
 ![Scrum Orchestra demo board with task cards, progress columns, and a project chat bar](assets/board-en.webp)
 
-*English interface preview with sample data.*
+*English interface with sample data.*
 
 ## Quick start
 
@@ -48,7 +48,7 @@
 
 ## Interface language
 
-The English and Russian interface and the new app icon are in development for the next release. In builds that include them, the app follows your system language (Russian on Russian-language systems, English otherwise). To change it, open **Scrum Orchestra → Settings → App → Interface Language**, save your choice, and restart. Existing task titles and project data stay as written.
+Scrum Orchestra 0.2.0 includes an English and Russian interface and a new macOS app icon. The app follows your system language (Russian on Russian-language systems, English otherwise). To change it, open **Scrum Orchestra → Settings → App → Interface Language**, save your choice, and restart. Existing task titles and project data stay as written.
 
 ## Connect an agent
 
