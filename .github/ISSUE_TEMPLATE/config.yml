@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation and provider help
+    url: https://github.com/dfrvs/scrum-orchestra-releases/blob/main/SUPPORT.md
+    about: Check the common installation, update, and model-discovery steps.
+  - name: Private security report
+    url: https://github.com/dfrvs/scrum-orchestra-releases/security/advisories/new
+    about: Share vulnerability details privately with the maintainers.

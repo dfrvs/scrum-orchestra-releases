@@ -1,27 +1,75 @@
-# Scrum Orchestra for macOS
+<h1 align="center">Scrum Orchestra</h1>
 
-Scrum Orchestra is a desktop board for managing software projects with Claude and Codex agents. You can also use manual boards without an AI account.
+<p align="center"><strong>A macOS task board for coding agents and the people reviewing their work.</strong></p>
 
-## Install
+<p align="center">
+  <a href="https://github.com/dfrvs/scrum-orchestra-releases/releases"><img alt="Download on GitHub Releases" src="https://img.shields.io/badge/Download-GitHub%20Releases-0969da?style=for-the-badge&amp;logo=github"></a>
+</p>
 
-1. Download the universal DMG from [GitHub Releases](https://github.com/dfrvs/scrum-orchestra-releases/releases/latest). Installers appear after the first signed release is published.
-2. Open the DMG, drag **Scrum Orchestra** into **Applications**, and launch it from there.
-3. Open a local Git repository or create a manual board. The release targets macOS 13 or later on both Apple silicon and Intel. For Git projects, check `git --version` in Terminal and install the macOS Command Line Tools if prompted.
+<p align="center">
+  <img alt="macOS 13 or later" src="https://img.shields.io/badge/macOS-13%2B-24292f?logo=apple">
+  <img alt="Universal build for Apple silicon and Intel" src="https://img.shields.io/badge/Universal-Apple%20silicon%20%2B%20Intel-8250df">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-2da44e"></a>
+</p>
 
-## Set up an agent
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#connect-an-agent">Connect an agent</a> ·
+  <a href="#updates">Updates</a> ·
+  <a href="#support">Support</a>
+</p>
 
-Choose one provider. Install [Claude Code](https://code.claude.com/docs/en/setup) and configure your own [Claude API key](https://platform.claude.com/docs/en/get-api-key) or a supported cloud provider. The board discovers available Claude models, which can include Opus.
+![Scrum Orchestra demo board with task cards, progress columns, and a project chat bar](assets/board.webp)
 
-For Codex, install the [Codex CLI](https://developers.openai.com/codex/cli/) and use the board's dedicated Codex profile:
+*The board with sample data. The current app interface uses Russian labels.*
+
+## Quick start
+
+1. Open [GitHub Releases](https://github.com/dfrvs/scrum-orchestra-releases/releases) and download the universal `.dmg` from the latest published release.
+2. Open the DMG, drag **Scrum Orchestra** into **Applications**, then launch it from there.
+3. Create a manual board or open a local Git repository. Manual boards work without an AI account. For Git projects, run `git --version` in Terminal and install the macOS Command Line Tools if prompted.
+
+| Platform | Requirements |
+| --- | --- |
+| macOS | macOS 13 or later, Apple silicon or Intel |
+| Git projects | Git and at least one configured agent provider to run agent stages |
+| Manual boards | The installed app |
+
+## Features
+
+- **Track work from planning to review.** See running stages, pending questions, and tasks ready for your check on one board.
+- **Use Claude Code or Codex.** The app discovers models from your local providers, including Opus when available. Choose the provider for a project or override the model when a task needs it.
+- **Keep Git changes isolated.** Agent work runs in task-specific worktrees. Review the changes before accepting them.
+- **Organize work manually.** Create a board with your own columns and move cards without connecting a provider.
+
+## Connect an agent
+
+| Provider | Setup |
+| --- | --- |
+| **Codex** | Install the [Codex CLI](https://developers.openai.com/codex/cli/), then sign in to the dedicated profile using the command below. |
+| **Claude Code** | Install [Claude Code](https://code.claude.com/docs/en/setup) and configure your [Claude API key](https://platform.claude.com/docs/en/get-api-key) or supported cloud provider. Set the executable path in app settings if detection needs help. |
 
 ```sh
 CODEX_HOME="$HOME/Library/Application Support/scrum-orchestra/codex" codex login
 ```
 
-The app currently uses Russian UI labels. **Help → README** (`Справка → README`) opens the full English guide. Use **Retry** (`Повторить`) in the model picker after configuring or changing your provider.
+The **Automatic** project profile uses Claude role defaults when Claude is available and Codex defaults when only Codex is available. Open the model picker and choose **Retry** (`Повторить`) after changing your provider. **Help → README** (`Справка → README`) opens the full English setup guide.
+
+Boards and settings live on your Mac. Agent requests use your configured provider, so follow its data-handling guidance when working with sensitive projects.
 
 ## Updates
 
-The app checks this repository for newer stable releases. It downloads updates in the background. When **Update ready** appears, quit normally and reopen the app. Use **Help → Check for Updates…** to check immediately. Local boards and settings stay in `~/Library/Application Support/scrum-orchestra/`.
+The app checks this repository for new stable versions. Select **Help → Check for Updates…** for an immediate check. When **Update ready** appears, quit normally and reopen the app. Your boards and settings remain in `~/Library/Application Support/scrum-orchestra/`.
 
-Scrum Orchestra's original application code is licensed under MIT. Bundled components retain their own licenses and notices.
+## Support
+
+- [Report a bug or request a feature](https://github.com/dfrvs/scrum-orchestra-releases/issues/new/choose)
+- [Find help with installation and providers](SUPPORT.md)
+- [Report an accessibility barrier](ACCESSIBILITY.md)
+- [Report a vulnerability privately](SECURITY.md)
+- [Contribute to this repository](CONTRIBUTING.md)
+
+## License
+
+Scrum Orchestra's original code is licensed under the [MIT License](LICENSE). Bundled components retain their own notices and licenses.
