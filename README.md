@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/app-icon.png" width="112" height="112" alt=""></p>
+
 <h1 align="center">Scrum Orchestra</h1>
 
 <p align="center"><strong>A macOS task board for coding agents and the people reviewing their work.</strong></p>
@@ -15,6 +17,7 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#features">Features</a> ·
+  <a href="#interface-language">Language</a> ·
   <a href="#connect-an-agent">Connect an agent</a> ·
   <a href="#updates">Updates</a> ·
   <a href="#support">Support</a>
@@ -22,7 +25,7 @@
 
 ![Scrum Orchestra demo board with task cards, progress columns, and a project chat bar](assets/board.webp)
 
-*The board with sample data. The current app interface uses Russian labels.*
+*Scrum Orchestra’s board with sample data.*
 
 ## Quick start
 
@@ -43,16 +46,24 @@
 - **Keep Git changes isolated.** Agent work runs in task-specific worktrees. Review the changes before accepting them.
 - **Organize work manually.** Create a board with your own columns and move cards without connecting a provider.
 
+## Interface language
+
+The English and Russian interface and the new app icon are in development for the next release. In builds that include them, the app follows your system language (Russian on Russian-language systems, English otherwise). To change it, open **Scrum Orchestra → Settings → App → Interface Language**, save your choice, and restart. Existing task titles and project data stay as written.
+
 ## Connect an agent
 
 | Provider | Setup |
 | --- | --- |
 | **Codex** | Install the [Codex CLI](https://developers.openai.com/codex/cli/), then sign in to the dedicated profile using the command below. |
-| **Claude Code** | Install [Claude Code](https://code.claude.com/docs/en/setup) and configure your [Claude API key](https://platform.claude.com/docs/en/get-api-key) or supported cloud provider. Set the executable path in app settings if detection needs help. |
+| **Claude Code** | Install [Claude Code](https://code.claude.com/docs/en/setup) and configure a [Claude Console API key](https://platform.claude.com/docs/en/get-api-key) or a [supported cloud provider](https://code.claude.com/docs/en/third-party-integrations). Set the executable path in app settings if needed. |
 
 ```sh
 CODEX_HOME="$HOME/Library/Application Support/scrum-orchestra/codex" codex login
 ```
+
+Scrum Orchestra starts Claude Code locally through the Claude Agent SDK. Claude Code handles credentials and model access. Anthropic’s guidance for third-party Agent SDK products calls for a Console API key or a supported cloud provider. A Claude.ai subscription sign-in can be visible to the local CLI, and Anthropic treats direct use of that CLI separately. [Anthropic authentication policy](https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use).
+
+If you set your API key in a Terminal session, start the application executable from that same shell so it inherits the environment. For a Finder launch, use a persistent Claude Code provider configuration.
 
 The **Automatic** project profile uses Claude role defaults when Claude is available and Codex defaults when only Codex is available. Open the model picker and choose **Retry** (`Повторить`) after changing your provider. **Help → README** (`Справка → README`) opens the full English setup guide.
 
