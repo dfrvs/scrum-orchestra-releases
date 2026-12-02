@@ -23,9 +23,9 @@
   <a href="#support">Support</a>
 </p>
 
-![Scrum Orchestra demo board with task cards, progress columns, and a project chat bar](assets/board.webp)
+![Scrum Orchestra demo board with task cards, progress columns, and a project chat bar](assets/board-en.webp)
 
-*Scrum Orchestra’s board with sample data.*
+*English interface preview with sample data.*
 
 ## Quick start
 
