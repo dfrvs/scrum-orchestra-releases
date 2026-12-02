@@ -55,15 +55,15 @@ The English and Russian interface and the new app icon are in development for th
 | Provider | Setup |
 | --- | --- |
 | **Codex** | Install the [Codex CLI](https://developers.openai.com/codex/cli/), then sign in to the dedicated profile using the command below. |
-| **Claude Code** | Install [Claude Code](https://code.claude.com/docs/en/setup) and configure a [Claude Console API key](https://platform.claude.com/docs/en/get-api-key) or a [supported cloud provider](https://code.claude.com/docs/en/third-party-integrations). Set the executable path in app settings if needed. |
+| **Claude Code** | Use your existing local [Claude Code](https://code.claude.com/docs/en/setup) installation and sign-in. Check the CLI with `claude auth status`. Set **Claude Code path** in app settings if you use a custom executable location. |
 
 ```sh
 CODEX_HOME="$HOME/Library/Application Support/scrum-orchestra/codex" codex login
 ```
 
-Scrum Orchestra starts Claude Code locally through the Claude Agent SDK. Claude Code handles credentials and model access. Anthropic’s guidance for third-party Agent SDK products calls for a Console API key or a supported cloud provider. A Claude.ai subscription sign-in can be visible to the local CLI, and Anthropic treats direct use of that CLI separately. [Anthropic authentication policy](https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use).
+Scrum Orchestra starts the local Claude Code executable for model discovery and agent sessions. Claude Code handles its own sign-in and provider settings. If the CLI is already signed in, open the model picker in Scrum Orchestra and select **Retry** after any configuration changes.
 
-If you set your API key in a Terminal session, start the application executable from that same shell so it inherits the environment. For a Finder launch, use a persistent Claude Code provider configuration.
+For Claude Code installations configured with an API key or a cloud provider, keep using that configuration. A Finder launch uses the app's environment, so credentials set only in a terminal session are available when you start the app executable from that session. For details on subscription sign-ins and third-party Agent SDK integrations, see [Anthropic’s authentication policy](https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use).
 
 The **Automatic** project profile uses Claude role defaults when Claude is available and Codex defaults when only Codex is available. Open the model picker and choose **Retry** (`Повторить`) after changing your provider. **Help → README** (`Справка → README`) opens the full English setup guide.
 
